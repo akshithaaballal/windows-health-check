@@ -1,9 +1,20 @@
-# Windows System Script
+# Windows Health Check
 
-Just a simple PowerShell script I made to check basic system stuff in one go. (nothing serious just to check my understanding)
+A PowerShell script that checks a Windows machine for common problems and saves a report.
 
-## What it does
-- Shows system info
-- Checks disk + memory
-- Lists top processes
-- Displays open ports
+## Features
+- Disk and memory usage checks with configurable limits
+- Service status checks
+- Top processes by total CPU time and listening TCP ports
+- Timestamped HTML and CSV reports
+- Exit codes for automation: 0 = OK, 1 = warning, 2 = failure
+
+## Usage
+    .\system_maintenance.ps1
+    .\system_maintenance.ps1 -DiskLimit 80 -MemoryLimit 90 -Services EventLog,Spooler
+
+Reports are saved in the `reports` folder. Requires Windows with PowerShell 5.1 or later.
+
+If script execution is blocked, run it once with:
+
+    powershell -ExecutionPolicy Bypass -File .\system_maintenance.ps1
